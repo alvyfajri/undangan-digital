@@ -286,6 +286,11 @@ button { font: inherit; }
 .event__rule { display: block; width: 60px; height: 1px; margin: 14px auto; background: var(--emas); }
 .event__place { font-size: 20px; font-weight: 600; color: var(--soga-900); }
 .event__addr { font-size: 16px; color: var(--tinta-2); max-width: 30ch; margin: 2px auto 0; }
+.event--satu .event__day { margin-top: 0; font-size: 22px; }
+.event__jadwal { margin: 16px auto 0; max-width: 300px; display: grid; gap: 10px; }
+.event__row { display: flex; flex-direction: column; align-items: center; }
+.event__row-name { font-size: 22px; font-weight: 600; color: var(--soga-700); }
+.event__row-time { font-size: 18px; color: var(--tinta-2); }
 .event__actions { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .event .btn--ghost { color: var(--soga-700); box-shadow: inset 0 0 0 1.5px var(--soga-500); }
 .acara__waves { height: 100px; }

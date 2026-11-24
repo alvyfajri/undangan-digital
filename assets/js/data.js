@@ -44,9 +44,9 @@ window.WEDDING = {
       nama: "Akad Nikah",
       mulai: "2026-12-13T08:00",
       selesai: "2026-12-13T10:00", // isi null bila ingin tampil "selesai"
-      tempat: "Masjid Agung Darussalam Cilacap",
+      tempat: "Graha Darussalam Cilacap",
       alamat: "Jl. Masjid No.1, Sidanegara, Kec. Cilacap Tengah, Kabupaten Cilacap, Jawa Tengah",
-      maps: "https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Darussalam+Cilacap",
+      maps: "https://www.google.com/maps/search/?api=1&query=Graha+Darussalam+Cilacap",
     },
     {
       nama: "Resepsi",

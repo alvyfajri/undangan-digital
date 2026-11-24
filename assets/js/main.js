@@ -233,7 +233,10 @@
 
   /* ---------- AC5: acara ---------- */
   var eventsHost = $("#events");
-  (D.acara || []).forEach(function (a) {
+  var list = D.acara || [];
+  // Bila semua acara di tempat yang sama, lokasi & peta tampil sekali di blok terpisah.
+  var sama = list.length > 1 && list.every(function (a) { return a.tempat === list[0].tempat && a.alamat === list[0].alamat; });
+  (sama ? [] : list).forEach(function (a) {
     var card = el("article", "event");
     card.setAttribute("data-reveal", "");
     var frameTop = el("div", "event__frame");
@@ -244,12 +247,14 @@
     card.appendChild(el("p", "event__day", fmtDay(a.mulai)));
     var time = a.selesai ? fmtTime(a.mulai) + " – " + fmtTime(a.selesai) + " " + TZ.label : fmtTime(a.mulai) + " " + TZ.label + " – selesai";
     card.appendChild(el("p", "event__time", time));
-    card.appendChild(el("span", "event__rule"));
-    card.appendChild(el("p", "event__place", a.tempat));
-    card.appendChild(el("p", "event__addr", a.alamat));
+    if (!sama) {
+      card.appendChild(el("span", "event__rule"));
+      card.appendChild(el("p", "event__place", a.tempat));
+      card.appendChild(el("p", "event__addr", a.alamat));
+    }
 
     var actions = el("div", "event__actions");
-    if (a.maps) {
+    if (a.maps && !sama) {
       var m = el("a", "btn btn--gold btn--sm", "Lihat Peta");
       m.href = a.maps; m.target = "_blank"; m.rel = "noopener";
       actions.appendChild(m);
@@ -268,6 +273,48 @@
     card.appendChild(actions);
     eventsHost.appendChild(card);
   });
+  if (sama) {
+    var one = el("article", "event event--satu");
+    one.setAttribute("data-reveal", "");
+    var of = el("div", "event__frame");
+    wadasan(of);
+    one.appendChild(of);
+    var hari = fmtDay(list[0].mulai);
+    var seHari = list.every(function (a) { return fmtDay(a.mulai) === hari; });
+    if (seHari) one.appendChild(el("p", "event__day", hari));
+    var jadwal = el("div", "event__jadwal");
+    list.forEach(function (a) {
+      var row = el("div", "event__row");
+      row.appendChild(el("span", "event__row-name", a.nama));
+      var t = a.selesai ? fmtTime(a.mulai) + " – " + fmtTime(a.selesai) : fmtTime(a.mulai) + " – selesai";
+      row.appendChild(el("span", "event__row-time", (seHari ? "" : fmtDay(a.mulai) + ", ") + t + " " + TZ.label));
+      jadwal.appendChild(row);
+    });
+    one.appendChild(jadwal);
+    one.appendChild(el("span", "event__rule"));
+    one.appendChild(el("p", "event__place", list[0].tempat));
+    one.appendChild(el("p", "event__addr", list[0].alamat));
+    var oa = el("div", "event__actions");
+    if (list[0].maps) {
+      var om = el("a", "btn btn--gold btn--sm", "Lihat Peta");
+      om.href = list[0].maps; om.target = "_blank"; om.rel = "noopener";
+      oa.appendChild(om);
+    }
+    var s0 = toDate(list[0].mulai);
+    var last = list[list.length - 1];
+    var e0 = last.selesai ? toDate(last.selesai) : new Date(toDate(last.mulai).getTime() + 2 * 3600 * 1000);
+    var det = list.map(function (a) { return a.nama + ": " + fmtTime(a.mulai) + (a.selesai ? "–" + fmtTime(a.selesai) : "") + " " + TZ.label; }).join("; ");
+    var calOne = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Pernikahan " + namaPasangan) +
+      "&dates=" + utcStamp(s0) + "/" + utcStamp(e0) +
+      "&location=" + encodeURIComponent(list[0].tempat + ", " + list[0].alamat) +
+      "&details=" + encodeURIComponent("Undangan pernikahan " + namaPasangan + ". " + det);
+    var oc = el("a", "btn btn--ghost btn--sm", "Simpan ke Kalender");
+    oc.href = calOne; oc.target = "_blank"; oc.rel = "noopener";
+    oa.appendChild(oc);
+    one.appendChild(oa);
+    eventsHost.appendChild(one);
+  }
 
   /* ---------- AC6: galeri + lightbox ---------- */
   var photos = (D.galeri || []).filter(function (p) { return p && p.src; });
